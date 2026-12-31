@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRB Lofi Store — Slowed + Reverb + Bass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #fff8f0;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(185, 28, 28, 0.10), transparent 38%),
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.12), transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(185, 28, 28, 0.08), transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(225, 29, 72, 0.08), transparent 40%);
+      color: #2b1815;
+    }
+    .font-brand { font-family: 'Caveat', cursive; }
+    .card-warm {
+      background: rgba(255, 252, 247, 0.9);
+      border: 1px solid rgba(185, 28, 28, 0.16);
+      box-shadow: 0 12px 32px rgba(120, 20, 20, 0.08);
+    }
+    @keyframes yt-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: yt-marquee 24s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:active .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-200 selection:text-red-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#fff8f0]/90 backdrop-blur-md border-b border-red-900/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#b91c1c] to-[#7f1d1d] flex items-center justify-center text-[#fff8f0] font-brand text-xl font-bold shadow-md border-2 border-[#f59e0b]/40">
+          SRB
+        </div>
+        <div>
+          <h1 class="font-brand text-2xl sm:text-3xl font-bold text-[#b91c1c] leading-none">SRB <span class="text-[#1f1210]">Lofi</span></h1>
+          <p class="text-[10px] font-semibold tracking-[0.2em] text-[#7f1d1d] uppercase">Slowed + Reverb + Bass</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a id="yt-channel-link" href="https://youtube.com/" target="_blank" rel="noopener"
+           class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-bold tracking-wide">Visit</span>
+        </a>
+        <span class="px-3 py-1 rounded-full bg-red-100/80 border border-red-300/60 text-[#991b1b] text-[11px] sm:text-xs font-semibold">
+          Official Store
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6 text-center">
+    <div class="card-warm rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+      <div id="yt-marquee-section" class="hidden mb-5 max-w-2xl mx-auto rounded-2xl bg-white/85 border border-red-200/80 overflow-hidden shadow-sm">
+        <div class="marquee-wrap flex items-center py-2 overflow-hidden">
+          <div id="yt-marquee-track" class="marquee-track items-center gap-6 px-4"></div>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#b91c1c] text-xs font-bold tracking-wider uppercase mb-4">
+        ♥ Manual UPI + WhatsApp Delivery
+      </div>
+      <h2 class="font-brand text-5xl sm:text-7xl font-bold text-[#b91c1c] leading-tight mb-2">
+        SRB <span class="text-[#1f1210]">Lofi Store</span>
+      </h2>
+      <div class="flex items-center justify-center gap-3 text-[#7f1d1d] text-xs font-semibold tracking-[0.28em] uppercase mb-4">
+        <span class="w-10 h-px bg-[#b91c1c]/40"></span>
+        <span>♥</span>
+        <span class="w-10 h-px bg-[#b91c1c]/40"></span>
+      </div>
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-[#57342e]">
+        Studio-quality Lo-Fi automation scripts, presets &amp; audio packs. Pay exact amount via UPI QR and send screenshot + Order ID on WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg sm:text-xl font-extrabold text-[#3d1612]">Available Packs</h3>
+      <span id="pack-count" class="text-xs font-bold text-[#991b1b] bg-red-100/70 px-3 py-1 rounded-full">0 Packs</span>
+    </div>
+
+    <div id="empty-state" class="card-warm rounded-3xl p-10 text-center">
+      <div class="text-4xl mb-3">🎵</div>
+      <h4 class="text-lg font-bold text-[#3d1612] mb-1">Abhi koi pack upload nahi hua hai</h4>
+      <p class="text-xs sm:text-sm text-[#6b443d]">Naye SRB Lofi packs jald hi yahan live honge. Kripya thodi der baad check karein.</p>
+    </div>
+
+    <div id="product-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <!-- UPI Payment Modal -->
+  <div id="pay-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-[#fffaf3] border border-red-900/20 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#b91c1c]">FamPay / UPI Payment</span>
+        <button id="close-modal-btn" class="w-8 h-8 rounded-full bg-red-100 text-[#991b1b] font-bold hover:bg-red-200 transition">✕</button>
+      </div>
+
+      <h4 id="m-title" class="text-lg font-extrabold text-[#2b1815] mb-1">Pack Name</h4>
+      <p id="m-price" class="text-2xl font-black text-[#b91c1c] mb-4">₹50</p>
+
+      <div class="bg-white p-3 rounded-2xl border border-red-200 inline-block mb-3 shadow-sm">
+        <img id="m-qr" src="" alt="UPI QR Code" class="w-44 h-44 object-contain" />
+      </div>
+
+      <div class="text-xs text-[#57342e] mb-1">UPI ID:</div>
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <code id="m-upi" class="px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-[#991b1b] font-bold text-xs">Loading...</code>
+        <button id="copy-upi-btn" class="px-2.5 py-1 rounded-lg bg-[#b91c1c] text-white text-xs font-semibold hover:bg-[#991b1b]">Copy</button>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 text-[11px] font-semibold text-[#7f1d1d] bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-3">
+        <span>Order ID: <span id="m-order-id" class="font-bold">SRB-0000</span></span>
+        <button id="copy-order-btn" class="px-2 py-0.5 rounded bg-amber-200 text-[#3d1612] font-bold hover:bg-amber-300">Copy</button>
+      </div>
+
+      <p id="pay-status" class="text-xs font-semibold text-[#57342e] mb-3 leading-relaxed">
+        1. QR/UPI se exact amount pay karein.<br/>
+        2. Payment screenshot + Order ID WhatsApp par bhejein.
+      </p>
+
+      <a id="wa-proof-btn" href="#" target="_blank" rel="noopener"
+         class="block w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition mb-2">
+        Send Screenshot on WhatsApp
+      </a>
+
+      <a id="download-btn" href="#" target="_blank" rel="noopener"
+         class="hidden block w-full py-3 rounded-2xl bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-sm shadow-lg transition">
+        ⬇ DOWNLOAD NOW
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#2b1815] text-[#fff8f0] text-xs font-semibold shadow-xl"></div>
+
+  <!-- Footer -->
+  <footer class="border-t border-red-900/10 py-6 text-center text-xs text-[#6b443d] mt-10">
+    © 2026 <strong class="text-[#b91c1c]">SRB Lofi Store</strong> • Created &amp; Designed by <strong class="text-[#2b1815]">Aman Bhai</strong>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const WHATSAPP_NUMBER = "918967295143";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA6mQOKziE9Ov4-wY5hPRjKAWiFBkCwVPU",
+      authDomain: "srb-lofi-store.firebaseapp.com",
+      databaseURL: "https://srb-lofi-store-default-rtdb.firebaseio.com",
+      projectId: "srb-lofi-store",
+      storageBucket: "srb-lofi-store.firebasestorage.app",
+      messagingSenderId: "897631798876",
+      appId: "1:897631798876:web:1e44889ee2a8f16042c899"
+    };
+
+    const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+    const app = isConfigured ? initializeApp(firebaseConfig) : null;
+    const db = isConfigured ? getFirestore(app) : null;
+
+    const productGrid = document.getElementById("product-grid");
+    const emptyState = document.getElementById("empty-state");
+    const packCount = document.getElementById("pack-count");
+    const payModal = document.getElementById("pay-modal");
+    const toast = document.getElementById("toast");
+
+    let currentUpiId = "fampay@upi";
+    let customQrUrl = "";
+    let unsubOrder = null;
+    let activeOrder = null;
+    let activeProduct = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    function copyText(val, label) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      const temp = document.createElement("input");
+      temp.value = val;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(label);
+    }
+
+    function renderProducts(list) {
+      packCount.textContent = `${list.length} Pack${list.length === 1 ? "" : "s"}`;
+      if (!list.length) {
+        emptyState.classList.remove("hidden");
+        productGrid.classList.add("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+      productGrid.classList.remove("hidden");
+      productGrid.innerHTML = "";
+
+      list.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "card-warm rounded-3xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-1";
+        const imgUrl = p.image || "https://placehold.co/600x360/fff1e6/b91c1c?text=SRB+Lofi";
+        card.innerHTML = `
+          <div>
+            <div class="relative w-full h-48 bg-[#fae8d8] overflow-hidden">
+              <img src="${imgUrl}" alt="${p.title}" class="w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/600x360/fff1e6/b91c1c?text=SRB+Lofi'" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#fffaf3]/95 border border-red-200 text-[#991b1b] text-[10px] font-bold uppercase tracking-wider">
+                ${p.tag || "LOFI"}
+              </span>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#b91c1c] text-white text-sm font-extrabold shadow">
+                ₹${p.price}
+              </span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-extrabold text-base sm:text-lg text-[#2b1815] mb-1.5">${p.title}</h4>
+              <p class="text-xs sm:text-sm text-[#6b443d] leading-relaxed">${p.desc || ""}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button data-id="${p.id}" class="buy-btn w-full py-3 rounded-2xl bg-gradient-to-r from-[#b91c1c] to-[#e11d48] text-white font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition">
+              Buy Now — ₹${p.price}
+            </button>
+          </div>
+        `;
+        card.querySelector(".buy-btn").addEventListener("click", () => openPaymentModal(p));
+        productGrid.appendChild(card);
+      });
+    }
+
+    function attachOrderListener(orderRef, product) {
+      if (unsubOrder) unsubOrder();
+      unsubOrder = onSnapshot(orderRef, (snap) => {
+        const data = snap.data();
+        if (data && data.status === "paid") {
+          document.getElementById("pay-status").textContent = "Payment Verified! WhatsApp/Link check karein:";
+          document.getElementById("pay-status").className = "text-xs font-bold text-emerald-700 mb-3";
+          const dl = document.getElementById("download-btn");
+          if (product.downloadUrl) {
+            dl.href = product.downloadUrl;
+            dl.classList.remove("hidden");
+          }
+        }
+      });
+    }
+
+    async function openPaymentModal(product) {
+      if (unsubOrder) { unsubOrder(); unsubOrder = null; }
+      activeProduct = product;
+      const orderId = "SRB-" + Math.floor(100000 + Math.random() * 900000);
+      activeOrder = {
+        orderId,
+        productId: product.id,
+        productTitle: product.title,
+        amount: Number(product.price),
+        status: "pending_manual",
+        createdAt: Date.now()
+      };
+
+      document.getElementById("m-title").textContent = product.title;
+      document.getElementById("m-price").textContent = `₹${product.price}`;
+      document.getElementById("m-upi").textContent = currentUpiId;
+      document.getElementById("m-order-id").textContent = orderId;
+      document.getElementById("download-btn").classList.add("hidden");
+      document.getElementById("pay-status").innerHTML = "1. QR/UPI se exact amount pay karein.<br/>2. Payment screenshot + Order ID WhatsApp par bhejein.";
+      document.getElementById("pay-status").className = "text-xs font-semibold text-[#57342e] mb-3 leading-relaxed";
+
+      const waText = `Namaste Aman Bhai, maine ${product.title} (₹${product.price}) ke liye payment kiya hai. Order ID: ${orderId}. Screenshot attach kar raha hoon.`;
+      document.getElementById("wa-proof-btn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const upiLink = `upi://pay?pa=${encodeURIComponent(currentUpiId)}&pn=${encodeURIComponent("SRB Lofi Store")}&am=${product.price}&cu=INR&tn=${encodeURIComponent(orderId)}`;
+      document.getElementById("m-qr").src = customQrUrl || `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
+
+      payModal.classList.remove("hidden");
+    }
+
+    document.getElementById("wa-proof-btn").addEventListener("click", async () => {
+      if (!db || !activeOrder || !activeProduct) return;
+      const orderRef = doc(db, "orders", activeOrder.orderId);
+      await setDoc(orderRef, {
+        ...activeOrder,
+        status: "whatsapp_sent",
+        sentAt: Date.now()
+      }, { merge: true });
+      attachOrderListener(orderRef, activeProduct);
+    });
+
+    document.getElementById("close-modal-btn").addEventListener("click", () => {
+      payModal.classList.add("hidden");
+      if (unsubOrder) { unsubOrder(); unsubOrder = null; }
+      activeOrder = null;
+      activeProduct = null;
+    });
+
+    document.getElementById("copy-upi-btn").addEventListener("click", () => {
+      copyText(currentUpiId, "UPI ID copied!");
+    });
+
+    document.getElementById("copy-order-btn").addEventListener("click", () => {
+      const oid = document.getElementById("m-order-id").textContent;
+      copyText(oid, "Order ID copied!");
+    });
+
+    if (db) {
+      getDoc(doc(db, "settings", "store")).then((snap) => {
+        if (snap.exists()) {
+          if (snap.data().upiId) currentUpiId = snap.data().upiId;
+          if (snap.data().qrUrl) customQrUrl = snap.data().qrUrl;
+          if (snap.data().youtubeChannel) {
+            document.getElementById("yt-channel-link").href = snap.data().youtubeChannel;
+          }
+        }
+      });
+
+      onSnapshot(collection(db, "yt_videos"), (snap) => {
+        const vids = [];
+        snap.forEach((d) => vids.push({ id: d.id, ...d.data() }));
+        vids.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        const sec = document.getElementById("yt-marquee-section");
+        const track = document.getElementById("yt-marquee-track");
+        if (!vids.length) {
+          sec.classList.add("hidden");
+          return;
+        }
+        sec.classList.remove("hidden");
+        const itemsHtml = vids.map((v) => `
+          <a href="${v.url}" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-[#7f1d1d] text-xs font-bold whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 fill-red-600 flex-none" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>${v.title}</span>
+          </a>
+        `).join("");
+        track.innerHTML = itemsHtml + itemsHtml;
+      });
+
+      onSnapshot(collection(db, "products"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderProducts(list);
+      });
+    } else {
+      renderProducts([]);
+    }
+  </script>
+</body>
+</html>
